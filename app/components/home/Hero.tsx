@@ -46,7 +46,7 @@ export function Hero() {
     offset: ["start start", "end start"],
   });
 
-  const ghostX = useTransform(scrollYProgress, [0, 1], ["0%", "-14%"]);
+  const ghostX = useTransform(scrollYProgress, [0, 1], ["0%", "-6%"]);
   const dollarScrollY = useTransform(scrollYProgress, [0, 1], [0, -70]);
 
   useEffect(() => {
@@ -94,10 +94,10 @@ export function Hero() {
       <motion.div
         aria-hidden="true"
         style={reduced ? undefined : { x: ghostX }}
-        className="pointer-events-none absolute inset-x-0 top-[40%] sm:top-1/2 -translate-y-1/2 z-0 whitespace-nowrap select-none opacity-45"
+        className="pointer-events-none absolute inset-x-0 top-[40%] sm:top-1/2 -translate-y-1/2 z-0 flex justify-center whitespace-nowrap select-none opacity-65"
       >
-        <span className="font-display font-black uppercase tracking-[-0.06em] text-[22vw] leading-none text-outline">
-          YATHRA ’27 · HULT PRIZE · UCEK ·
+        <span className="font-display font-black uppercase tracking-[-0.06em] text-[23vw] sm:text-[21vw] leading-none text-outline">
+          YATHRA
         </span>
       </motion.div>
 
