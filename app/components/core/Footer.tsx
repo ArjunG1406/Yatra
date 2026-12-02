@@ -136,7 +136,7 @@ export function Footer() {
 
         {/* Giant wordmark */}
         <div className="pt-8 pb-4 overflow-hidden select-none">
-          <div className="font-display font-black uppercase tracking-[-0.06em] leading-[0.86] text-[clamp(3.2rem,14vw,11.5rem)] text-white flex items-baseline justify-between">
+          <div className="font-display font-black uppercase tracking-[-0.06em] leading-[0.86] text-[clamp(3.2rem,14vw,11.5rem)] text-white flex items-baseline">
             <span>YATHRA</span>
             <span style={{ color: "#ff2d87" }}>’27</span>
           </div>
