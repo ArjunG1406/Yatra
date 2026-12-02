@@ -77,7 +77,7 @@ export function Hero() {
   return (
     <section
       ref={sectionRef}
-      className="relative min-h-[92vh] sm:min-h-screen w-full overflow-hidden bg-white text-zinc-950 pt-28 sm:pt-32 pb-16 sm:pb-24 flex flex-col justify-between border-b border-zinc-200"
+      className="relative sm:min-h-screen w-full overflow-hidden bg-white text-zinc-950 pt-21 sm:pt-32 pb-10 sm:pb-24 flex flex-col justify-between border-b border-zinc-200"
     >
       {/* Pointer-following soft pink glow */}
       {hasMouse && !reduced && glowPos.active && (
@@ -120,13 +120,13 @@ export function Hero() {
       </div>
 
       {/* Main center hero composition */}
-      <div className="relative z-20 max-w-4xl mx-auto px-5 sm:px-8 text-center my-auto pt-4 sm:pt-8">
+      <div className="relative z-20 max-w-4xl mx-auto px-5 sm:px-8 text-center sm:my-auto pt-1 sm:pt-8">
         {/* Status Pill */}
         <motion.div
           initial={reduced ? false : { opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
-          className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border mb-8 sm:mb-9 shadow-2xs"
+          className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border mb-6 sm:mb-9 shadow-2xs"
           style={{
             backgroundColor: "#ffe4f0",
             borderColor: "#ffb3d6",
