@@ -213,32 +213,29 @@ export function ParallaxImage({
  */
 export function VelocityMarquee({
   children,
-  baseVelocity = -36,
+  baseVelocity = -3,
   className = "",
 }: {
   children: React.ReactNode;
   baseVelocity?: number;
   className?: string;
 }) {
-  const baseX = useMotionValue(0);
+  const baseX = useMotionValue(baseVelocity < 0 ? 0 : -50);
   const { scrollY } = useScroll();
   const scrollVelocity = useVelocity(scrollY);
-  const smoothVelocity = useSpring(scrollVelocity, { damping: 50, stiffness: 350 });
-  const velocityFactor = useTransform(smoothVelocity, [-2000, 0, 2000], [-3, 0, 3]);
+  const smoothVelocity = useSpring(scrollVelocity, { damping: 50, stiffness: 300 });
+  const velocityFactor = useTransform(smoothVelocity, [-2000, 0, 2000], [1.5, 0, 1.5]);
   const reduced = useReducedMotionPref();
-  const directionFactor = useRef(baseVelocity < 0 ? -1 : 1);
+  const dir = baseVelocity < 0 ? -1 : 1;
 
   useAnimationFrame((_, delta) => {
     if (reduced) return;
     const dt = Math.min(delta / 1000, 0.05);
-    const vf = velocityFactor.get();
-    if (vf < -0.1) directionFactor.current = baseVelocity < 0 ? 1 : -1;
-    else if (vf > 0.1) directionFactor.current = baseVelocity < 0 ? -1 : 1;
-
-    const speed = Math.abs(baseVelocity) * (1 + Math.abs(vf) * 0.8);
-    let next = baseX.get() + directionFactor.current * speed * dt;
+    const boost = 1 + Math.min(Math.abs(velocityFactor.get()), 1.5);
+    const speed = Math.abs(baseVelocity) * boost;
+    let next = baseX.get() + dir * speed * dt;
     if (next <= -50) next += 50;
-    if (next >= 0) next -= 50;
+    if (next > 0) next -= 50;
     baseX.set(next);
   });
 

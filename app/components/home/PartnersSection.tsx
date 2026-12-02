@@ -10,6 +10,9 @@ import { Kicker, Magnetic, RevealText, VelocityMarquee } from "../ui/motion";
 const FIRST_ROW = PARTNERS_26.slice(0, 8);
 const SECOND_ROW = PARTNERS_26.slice(8);
 
+const FIRST_LOOP = [...FIRST_ROW, ...FIRST_ROW];
+const SECOND_LOOP = [...SECOND_ROW, ...SECOND_ROW];
+
 function PartnerLogoCard({ partner }: { partner: SponsorLogo }) {
   return (
     <div
@@ -53,17 +56,17 @@ export function PartnersSection() {
         </p>
       </div>
 
-      {/* Two VelocityMarquee logo rows moving in opposite directions */}
+      {/* Two VelocityMarquee logo rows moving calmly and seamlessly in opposite directions */}
       <div className="space-y-4 sm:space-y-5">
-        <VelocityMarquee baseVelocity={-16}>
-          {FIRST_ROW.map((partner) => (
-            <PartnerLogoCard key={partner.name} partner={partner} />
+        <VelocityMarquee baseVelocity={-1.1}>
+          {FIRST_LOOP.map((partner, idx) => (
+            <PartnerLogoCard key={`${partner.name}-${idx}`} partner={partner} />
           ))}
         </VelocityMarquee>
 
-        <VelocityMarquee baseVelocity={16}>
-          {SECOND_ROW.map((partner) => (
-            <PartnerLogoCard key={partner.name} partner={partner} />
+        <VelocityMarquee baseVelocity={1.1}>
+          {SECOND_LOOP.map((partner, idx) => (
+            <PartnerLogoCard key={`${partner.name}-${idx}`} partner={partner} />
           ))}
         </VelocityMarquee>
       </div>

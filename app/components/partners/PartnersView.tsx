@@ -145,10 +145,10 @@ export function PartnersView() {
         aria-label="Sponsorship Themes"
         className="w-full bg-[#ff2d87] text-white py-4 sm:py-5 border-y border-pink-600/20 overflow-hidden"
       >
-        <VelocityMarquee baseVelocity={-22}>
-          {BENEFIT_CATEGORIES.map((cat) => (
+        <VelocityMarquee baseVelocity={-2.2}>
+          {[...BENEFIT_CATEGORIES, ...BENEFIT_CATEGORIES].map((cat, idx) => (
             <span
-              key={cat.number}
+              key={`${cat.number}-${idx}`}
               className="inline-flex items-center gap-5 px-5 font-display text-base sm:text-xl font-black uppercase tracking-wider"
             >
               <span>{cat.title}</span>

@@ -13,6 +13,9 @@ const PERK_ITEMS = [
 
 const ACTION_ITEMS = ["Build", "Validate", "Pitch", "Scale"];
 
+const PINK_LOOP = [...PERK_ITEMS, ...PERK_ITEMS];
+const BLACK_LOOP = [...ACTION_ITEMS, ...ACTION_ITEMS, ...ACTION_ITEMS, ...ACTION_ITEMS];
+
 export function HighlightBands() {
   return (
     <section
@@ -21,10 +24,10 @@ export function HighlightBands() {
     >
       {/* Band 1: Key perks in vibrant pink */}
       <div className="-rotate-[1.4deg] scale-[1.03] bg-[#ff2d87] text-white py-3.5 sm:py-4 shadow-md">
-        <VelocityMarquee baseVelocity={-24}>
-          {PERK_ITEMS.map((item) => (
+        <VelocityMarquee baseVelocity={-2}>
+          {PINK_LOOP.map((item, idx) => (
             <span
-              key={item}
+              key={`${item}-${idx}`}
               className="inline-flex items-center gap-5 px-5 font-display text-sm sm:text-lg font-extrabold uppercase tracking-wider"
             >
               <span>{item}</span>
@@ -36,12 +39,12 @@ export function HighlightBands() {
         </VelocityMarquee>
       </div>
 
-      {/* Band 2: Build, Validate, Pitch, Scale in dark ink */}
+      {/* Band 2: Build, Validate, Pitch, Scale in dark ink (continuous seamless loop) */}
       <div className="rotate-[1.4deg] scale-[1.03] -mt-2 bg-zinc-950 text-white py-3.5 sm:py-4 shadow-md">
-        <VelocityMarquee baseVelocity={20}>
-          {ACTION_ITEMS.map((word) => (
+        <VelocityMarquee baseVelocity={2}>
+          {BLACK_LOOP.map((word, idx) => (
             <span
-              key={word}
+              key={`${word}-${idx}`}
               className="inline-flex items-center gap-6 px-6 font-display text-base sm:text-xl font-black uppercase tracking-[0.16em]"
             >
               <span>{word}</span>
