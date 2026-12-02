@@ -21,6 +21,8 @@ import {
   ShieldCheck,
   Handshake,
   Sparkles,
+  ChevronLeft,
+  ChevronRight,
 } from "lucide-react";
 import { SDGS, SDGItem } from "@/lib/content";
 import { Kicker, Parallax, RevealText } from "../ui/motion";
@@ -57,7 +59,17 @@ const ALL_TILES: TileItem[] = [
 
 export function SdgSection() {
   const sectionRef = useRef<HTMLElement>(null);
+  const mobileSliderRef = useRef<HTMLDivElement>(null);
   const reduced = useReducedMotionPref();
+
+  const slideMobile = (dir: "left" | "right") => {
+    if (!mobileSliderRef.current) return;
+    const step = 265;
+    mobileSliderRef.current.scrollBy({
+      left: dir === "left" ? -step : step,
+      behavior: reduced ? "auto" : "smooth",
+    });
+  };
 
   const { scrollYProgress } = useScroll({
     target: sectionRef,
@@ -123,11 +135,45 @@ export function SdgSection() {
           </motion.div>
         </div>
 
-        {/* Tablet & Phone grid */}
-        <div className="lg:hidden grid grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-4">
-          {ALL_TILES.map((tile, i) => (
-            <SdgTile key={tile.kind === "sdg" ? tile.sdg.number : `yours-${i}`} tile={tile} />
-          ))}
+        {/* Mobile & Tablet Horizontal Slide Carousel */}
+        <div className="lg:hidden">
+          <div className="flex items-center justify-between mb-4">
+            <span className="font-label text-[11px] font-bold uppercase tracking-[0.16em] text-zinc-400">
+              Slide to explore 18 tracks →
+            </span>
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={() => slideMobile("left")}
+                aria-label="Previous SDG tracks"
+                className="h-9 w-9 rounded-full border border-zinc-200 bg-white flex items-center justify-center text-zinc-700 hover:border-[#ff2d87] hover:text-[#ff2d87] transition-colors cursor-pointer"
+              >
+                <ChevronLeft className="w-4 h-4" />
+              </button>
+              <button
+                type="button"
+                onClick={() => slideMobile("right")}
+                aria-label="Next SDG tracks"
+                className="h-9 w-9 rounded-full border border-zinc-200 bg-white flex items-center justify-center text-zinc-700 hover:border-[#ff2d87] hover:text-[#ff2d87] transition-colors cursor-pointer"
+              >
+                <ChevronRight className="w-4 h-4" />
+              </button>
+            </div>
+          </div>
+
+          <div
+            ref={mobileSliderRef}
+            className="flex gap-3.5 overflow-x-auto snap-x snap-mandatory no-scrollbar scroll-smooth pb-3 -mx-5 px-5 sm:mx-0 sm:px-0"
+          >
+            {ALL_TILES.map((tile, i) => (
+              <div
+                key={tile.kind === "sdg" ? tile.sdg.number : `yours-${i}`}
+                className="w-[248px] sm:w-[270px] shrink-0 snap-start"
+              >
+                <SdgTile tile={tile} />
+              </div>
+            ))}
+          </div>
         </div>
       </div>
     </section>

@@ -8,7 +8,7 @@ import { useReducedMotionPref } from "./hooks";
 export const LOAD_SECONDS = 1.9;
 export const HOLD_MS = 220;
 
-// Module-level flag: false on full browser load / refresh, true after initial mount in SPA session
+// Module-level flag: false on full browser load / refresh, set to true only once loading completes/skips
 let hasPlayedFullLoad = false;
 
 export function Preloader() {
@@ -22,12 +22,9 @@ export function Preloader() {
 
   useEffect(() => {
     if (!isHome || hasPlayedFullLoad || reduced) {
-      hasPlayedFullLoad = true;
       const doneRaf = requestAnimationFrame(() => setPhase("done"));
       return () => cancelAnimationFrame(doneRaf);
     }
-
-    hasPlayedFullLoad = true;
 
     const start = performance.now();
     const duration = LOAD_SECONDS * 1000;
@@ -37,12 +34,13 @@ export function Preloader() {
 
     const tick = (now: number) => {
       const p = Math.min(1, (now - start) / duration);
-      const eased = 1 - Math.pow(1 - p, 2.2);
+      const eased = 1 - Math.pow(1 - p, 2.1);
       setProgress(Math.round(eased * 100));
 
       if (p < 1) {
         raf = requestAnimationFrame(tick);
       } else {
+        hasPlayedFullLoad = true;
         splitTimer = setTimeout(() => {
           setPhase("splitting");
           doneTimer = setTimeout(() => setPhase("done"), 750);
@@ -61,6 +59,7 @@ export function Preloader() {
 
   const handleSkip = () => {
     if (phase === "loading") {
+      hasPlayedFullLoad = true;
       setProgress(100);
       setPhase("splitting");
       setTimeout(() => setPhase("done"), 600);
@@ -93,7 +92,7 @@ export function Preloader() {
           transition={{ duration: 0.72, ease: [0.76, 0, 0.24, 1] }}
         />
 
-        {/* Center wordmark, spinning white $, and progress bar */}
+        {/* Center wordmark, spinning white $, and working progress bar */}
         <motion.div
           className="relative z-10 flex flex-col items-center justify-center w-full h-full px-6"
           animate={phase === "splitting" ? { opacity: 0, scale: 0.94 } : { opacity: 1, scale: 1 }}
@@ -118,15 +117,15 @@ export function Preloader() {
 
           {/* Progress bar + percentage */}
           <div className="w-56 sm:w-72">
-            <div className="h-1 w-full rounded-full bg-white/15 overflow-hidden">
+            <div className="h-1.5 w-full rounded-full bg-white/15 overflow-hidden">
               <div
-                className="h-full bg-[#ff2d87] transition-all duration-75 ease-out"
+                className="h-full bg-[#ff2d87] rounded-full shadow-[0_0_12px_rgba(255,45,135,0.8)]"
                 style={{ width: `${progress}%` }}
               />
             </div>
             <div className="mt-2.5 flex items-center justify-between font-label text-[10px] uppercase tracking-[0.2em] text-zinc-400">
               <span>Hult Prize · UCEK</span>
-              <span>{progress}%</span>
+              <span className="tabular-nums text-white">{progress}%</span>
             </div>
           </div>
 

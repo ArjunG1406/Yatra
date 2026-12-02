@@ -1,20 +1,61 @@
 "use client";
 
-import React, { useRef, useState } from "react";
-import { AnimatePresence, motion, useInView, useScroll } from "motion/react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
+import {
+  AnimatePresence,
+  motion,
+  useMotionValueEvent,
+  useScroll,
+} from "motion/react";
 import { STEPS, RoadmapStep } from "@/lib/content";
 import { Kicker, RevealText } from "../ui/motion";
 import { useReducedMotionPref } from "../core/hooks";
 
 export function RoadmapSection() {
   const [activePhase, setActivePhase] = useState(1);
+  const [lineProgress, setLineProgress] = useState(0);
+  const [dotRatios, setDotRatios] = useState<number[]>([0, 0.33, 0.66, 0.98]);
   const railRef = useRef<HTMLDivElement>(null);
+  const stepRefs = useRef<(HTMLLIElement | null)[]>([]);
   const reduced = useReducedMotionPref();
 
   const { scrollYProgress } = useScroll({
     target: railRef,
-    offset: ["start 0.7", "end 0.65"],
+    offset: ["start 0.68", "end 0.72"],
   });
+
+  // Measure each dot's vertical ratio along the rail so blinking matches line arrival
+  const measureDots = useCallback(() => {
+    if (!railRef.current) return;
+    const railH = Math.max(1, railRef.current.offsetHeight - 48);
+    const ratios = STEPS.map((_, idx) => {
+      const li = stepRefs.current[idx];
+      if (!li) return idx / Math.max(1, STEPS.length - 1);
+      // Center of the dot sits 24px below the top of each li
+      const dotY = li.offsetTop;
+      return Math.min(1, Math.max(0, dotY / railH));
+    });
+    setDotRatios(ratios);
+  }, []);
+
+  useEffect(() => {
+    measureDots();
+    window.addEventListener("resize", measureDots);
+    return () => window.removeEventListener("resize", measureDots);
+  }, [measureDots]);
+
+  useMotionValueEvent(scrollYProgress, "change", (val) => {
+    setLineProgress(val);
+    let highest = 1;
+    for (let i = 0; i < dotRatios.length; i++) {
+      if (val >= dotRatios[i] - 0.015) {
+        highest = i + 1;
+      }
+    }
+    setActivePhase(highest);
+  });
+
+  const effectiveProgress = reduced ? 1 : lineProgress;
 
   return (
     <section
@@ -66,28 +107,36 @@ export function RoadmapSection() {
           </div>
 
           {/* Drawing vertical timeline + 4 phase items */}
-          <div ref={railRef} className="lg:col-span-8 relative pl-7 sm:pl-10">
-            {/* Base track line */}
+          <div ref={railRef} className="lg:col-span-8 relative pl-8 sm:pl-11">
+            {/* Base track line starting right at dot 1 */}
             <div
               aria-hidden="true"
-              className="absolute left-2 sm:left-3 top-3 bottom-3 w-[2px] bg-zinc-200"
+              className="absolute left-[11px] sm:left-[15px] top-7 bottom-10 w-[2px] bg-zinc-200 z-0"
             />
             {/* Animated pink fill line */}
             <motion.div
               aria-hidden="true"
               style={reduced ? { scaleY: 1 } : { scaleY: scrollYProgress }}
-              className="absolute left-2 sm:left-3 top-3 bottom-3 w-[2px] bg-[#ff2d87] origin-top"
+              className="absolute left-[11px] sm:left-[15px] top-7 bottom-10 w-[2px] bg-[#ff2d87] origin-top z-0"
             />
 
             <ol className="space-y-8 sm:space-y-12">
-              {STEPS.map((step) => (
-                <RoadmapCard
-                  key={step.number}
-                  step={step}
-                  isActive={activePhase === step.number}
-                  onActivate={() => setActivePhase(step.number)}
-                />
-              ))}
+              {STEPS.map((step, i) => {
+                const isReached = effectiveProgress >= (dotRatios[i] ?? i * 0.33) - 0.015;
+                const isCurrent = activePhase === step.number;
+                return (
+                  <RoadmapCard
+                    key={step.number}
+                    step={step}
+                    isReached={isReached}
+                    isCurrent={isCurrent}
+                    reduced={reduced}
+                    itemRef={(el) => {
+                      stepRefs.current[i] = el;
+                    }}
+                  />
+                );
+              })}
             </ol>
           </div>
         </div>
@@ -98,35 +147,49 @@ export function RoadmapSection() {
 
 function RoadmapCard({
   step,
-  isActive,
-  onActivate,
+  isReached,
+  isCurrent,
+  reduced,
+  itemRef,
 }: {
   step: RoadmapStep;
-  isActive: boolean;
-  onActivate: () => void;
+  isReached: boolean;
+  isCurrent: boolean;
+  reduced: boolean;
+  itemRef: (el: HTMLLIElement | null) => void;
 }) {
-  const ref = useRef<HTMLLIElement>(null);
-  const inView = useInView(ref, { margin: "-35% 0px -45% 0px" });
-
-  React.useEffect(() => {
-    if (inView) onActivate();
-  }, [inView, onActivate]);
-
   return (
-    <li ref={ref} className="relative">
-      {/* Timeline dot */}
-      <span
+    <li ref={itemRef} className="relative">
+      {/* Timeline dot with blinking pulse ring when reached by the drawn pink line */}
+      <div
         aria-hidden="true"
-        className={`absolute -left-[25px] sm:-left-[33px] top-6 h-3.5 w-3.5 rounded-full border-2 border-white transition-all duration-300 ${
-          isActive
-            ? "bg-[#ff2d87] scale-125 shadow-[0_0_0_4px_rgba(255,45,135,0.2)]"
-            : "bg-zinc-300"
-        }`}
-      />
+        className="absolute -left-[28px] sm:-left-[36px] top-6 z-10 flex h-4 w-4 items-center justify-center"
+      >
+        {isReached && !reduced && (
+          <span
+            className={`absolute inset-0 rounded-full bg-[#ff2d87] ${
+              isCurrent ? "animate-ping opacity-75" : "animate-pulse opacity-40"
+            }`}
+          />
+        )}
+        <motion.span
+          animate={
+            isReached && !reduced
+              ? { scale: [1, 1.45, 1.15] }
+              : { scale: 1 }
+          }
+          transition={{ duration: 0.45, ease: "easeOut" }}
+          className={`relative h-3.5 w-3.5 rounded-full border-2 border-white transition-colors duration-200 ${
+            isReached
+              ? "bg-[#ff2d87] shadow-[0_0_0_4px_rgba(255,45,135,0.22)]"
+              : "bg-zinc-300"
+          }`}
+        />
+      </div>
 
       <div
         className={`rounded-3xl border p-6 sm:p-8 transition-all duration-300 ${
-          isActive
+          isReached
             ? "border-[#ff2d87]/50 bg-[#ffe4f0]/35 shadow-[0_14px_40px_rgba(255,45,135,0.08)]"
             : "border-zinc-200 bg-white"
         }`}
@@ -135,7 +198,7 @@ function RoadmapCard({
           <div className="flex items-center gap-3">
             <span
               className={`font-display text-2xl sm:text-3xl font-black transition-colors ${
-                isActive ? "text-[#ff2d87]" : "text-zinc-300"
+                isReached ? "text-[#ff2d87]" : "text-zinc-300"
               }`}
             >
               0{step.number}
