@@ -94,7 +94,7 @@ export function Hero() {
       <motion.div
         aria-hidden="true"
         style={reduced ? undefined : { x: ghostX }}
-        className="pointer-events-none absolute inset-x-0 top-1/2 -translate-y-1/2 z-0 whitespace-nowrap select-none opacity-45"
+        className="pointer-events-none absolute inset-x-0 top-[40%] sm:top-1/2 -translate-y-1/2 z-0 whitespace-nowrap select-none opacity-45"
       >
         <span className="font-display font-black uppercase tracking-[-0.06em] text-[22vw] leading-none text-outline">
           YATHRA ’27 · HULT PRIZE · UCEK ·
@@ -126,7 +126,7 @@ export function Hero() {
           initial={reduced ? false : { opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
-          className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border mb-6 sm:mb-8 shadow-2xs"
+          className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border mb-8 sm:mb-9 shadow-2xs"
           style={{
             backgroundColor: "#ffe4f0",
             borderColor: "#ffb3d6",
@@ -134,18 +134,18 @@ export function Hero() {
           }}
         >
           <span className="h-1.5 w-1.5 rounded-full bg-[#ff2d87] animate-pulse" />
-          <span className="font-label text-[11px] sm:text-xs font-bold uppercase tracking-wider">
+          <span className="font-label text-[10px] sm:text-xs font-bold uppercase tracking-wider">
             Hult Prize UCEK · Trusted by 10,000+ Innovators
           </span>
         </motion.div>
 
         {/* Headline over large springing & floating pink $ */}
-        <div className="relative flex flex-col items-center justify-center">
-          {/* Giant springing & floating pink $ */}
+        <div className="relative flex flex-col items-center justify-center py-2 sm:py-0">
+          {/* Giant springing & floating pink $ centered directly behind headline on all viewports */}
           <motion.div
             aria-hidden="true"
             style={reduced ? undefined : { y: dollarScrollY }}
-            className="pointer-events-none select-none mb-2 sm:mb-0 sm:absolute sm:inset-0 sm:flex sm:items-center sm:justify-center z-0"
+            className="pointer-events-none select-none absolute inset-0 flex items-center justify-center z-0"
           >
             <motion.span
               initial={reduced ? false : { scale: 0.35, opacity: 0, rotate: -14 }}
@@ -156,7 +156,7 @@ export function Hero() {
               <motion.span
                 animate={reduced ? undefined : { y: [-8, 8, -8] }}
                 transition={{ duration: 4.5, repeat: Infinity, ease: "easeInOut" }}
-                className="font-display block text-[110px] sm:text-[230px] md:text-[290px] font-black leading-none text-[#ff2d87]/18 sm:text-[#ff2d87]/22"
+                className="font-display block text-[165px] sm:text-[230px] md:text-[290px] font-black leading-none text-[#ff2d87]/22"
               >
                 $
               </motion.span>
@@ -166,7 +166,7 @@ export function Hero() {
           {/* Masked line reveal headline */}
           <h1
             aria-label="A Million Dollar Journey"
-            className="relative z-10 font-hero text-5xl sm:text-7xl md:text-[88px] lg:text-[98px] font-black tracking-[-0.045em] uppercase leading-[0.94] text-zinc-950"
+            className="relative z-10 font-hero text-[50px] sm:text-7xl md:text-[88px] lg:text-[98px] font-black tracking-[-0.045em] uppercase leading-[0.94] text-zinc-950"
           >
             <span className="block overflow-hidden">
               <motion.span
@@ -199,7 +199,7 @@ export function Hero() {
           initial={reduced ? false : { opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.65, delay: 0.36 }}
-          className="relative z-10 mt-5 sm:mt-7 text-sm sm:text-base md:text-lg text-zinc-600 max-w-xl mx-auto leading-relaxed"
+          className="relative z-10 mt-7 sm:mt-8 text-sm sm:text-base md:text-lg text-zinc-600 max-w-xl mx-auto leading-relaxed"
         >
           Empowering student social entrepreneurs across India to build, validate, and pitch scalable ventures aligned with the United Nations SDGs.
         </motion.p>
