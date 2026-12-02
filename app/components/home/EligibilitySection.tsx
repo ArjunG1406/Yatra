@@ -23,33 +23,33 @@ export function EligibilitySection() {
   const row2X = useTransform(scrollYProgress, [0, 1], ["6%", "-6%"]);
 
   return (
-    <section id="eligibility" ref={ref} className="w-full bg-white py-6 sm:py-10 overflow-hidden">
+    <section id="eligibility" ref={ref} className="w-full bg-white py-2 sm:py-4 overflow-hidden">
       <motion.div
         style={reduced ? undefined : { scale, borderRadius }}
-        className="relative w-full bg-[#ff2d87] text-white py-20 sm:py-28 px-5 sm:px-8 overflow-hidden shadow-xl"
+        className="relative w-full bg-[#ff2d87] text-white py-10 sm:py-14 px-5 sm:px-8 overflow-hidden shadow-xl"
       >
         {/* Sliding opposite word rows behind content */}
         <div
           aria-hidden="true"
-          className="pointer-events-none select-none space-y-2 opacity-20 mb-10 sm:mb-14 overflow-hidden"
+          className="pointer-events-none select-none space-y-1 opacity-20 mb-4 sm:mb-6 overflow-hidden"
         >
           <motion.div
             style={reduced ? undefined : { x: row1X }}
-            className="whitespace-nowrap font-display text-5xl sm:text-7xl md:text-8xl font-black uppercase tracking-tight text-outline-white"
+            className="whitespace-nowrap font-display text-3xl sm:text-5xl md:text-6xl font-black uppercase tracking-tight leading-none text-outline-white"
           >
             UNDERGRADUATE • POSTGRADUATE • DOCTORAL • ALL DISCIPLINES •
           </motion.div>
           <motion.div
             style={reduced ? undefined : { x: row2X }}
-            className="whitespace-nowrap font-display text-5xl sm:text-7xl md:text-8xl font-black uppercase tracking-tight text-outline-white"
+            className="whitespace-nowrap font-display text-3xl sm:text-5xl md:text-6xl font-black uppercase tracking-tight leading-none text-outline-white"
           >
             EVERY CAMPUS ACROSS INDIA • SOCIAL VENTURE FOUNDERS •
           </motion.div>
         </div>
 
-        <div className="relative z-10 max-w-5xl mx-auto flex flex-col lg:flex-row lg:items-end justify-between gap-8">
+        <div className="relative z-10 max-w-5xl mx-auto flex flex-col lg:flex-row lg:items-end justify-between gap-6 sm:gap-8">
           <div className="max-w-2xl">
-            <Kicker light className="mb-3">
+            <Kicker light className="mb-2">
               Eligibility
             </Kicker>
             <RevealText
@@ -57,7 +57,7 @@ export function EligibilitySection() {
               as="h2"
               className="font-display text-4xl sm:text-6xl font-black uppercase tracking-tight text-white leading-none"
             />
-            <p className="mt-5 text-base sm:text-xl text-pink-50 leading-relaxed">
+            <p className="mt-3.5 sm:mt-4 text-sm sm:text-lg text-pink-50 leading-relaxed">
               Open to enrolled{" "}
               <strong className="font-bold text-white underline decoration-white/50 underline-offset-4">
                 Undergraduate, Postgraduate, and Doctoral students

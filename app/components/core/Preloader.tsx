@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "motion/react";
 import { useReducedMotionPref } from "./hooks";
 
@@ -11,14 +12,16 @@ export const HOLD_MS = 220;
 let hasPlayedFullLoad = false;
 
 export function Preloader() {
+  const pathname = usePathname();
+  const isHome = pathname === "/";
   const reduced = useReducedMotionPref();
   const [phase, setPhase] = useState<"loading" | "splitting" | "done">(() =>
-    hasPlayedFullLoad ? "done" : "loading"
+    hasPlayedFullLoad || !isHome ? "done" : "loading"
   );
   const [progress, setProgress] = useState(0);
 
   useEffect(() => {
-    if (hasPlayedFullLoad || reduced) {
+    if (!isHome || hasPlayedFullLoad || reduced) {
       hasPlayedFullLoad = true;
       const doneRaf = requestAnimationFrame(() => setPhase("done"));
       return () => cancelAnimationFrame(doneRaf);
@@ -54,7 +57,7 @@ export function Preloader() {
       if (splitTimer) clearTimeout(splitTimer);
       if (doneTimer) clearTimeout(doneTimer);
     };
-  }, [reduced]);
+  }, [isHome, reduced]);
 
   const handleSkip = () => {
     if (phase === "loading") {
@@ -64,7 +67,7 @@ export function Preloader() {
     }
   };
 
-  if (phase === "done" || reduced) return null;
+  if (!isHome || phase === "done" || reduced) return null;
 
   return (
     <AnimatePresence>

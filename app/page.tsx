@@ -1,4 +1,3 @@
-import { Preloader } from "./components/core/Preloader";
 import { Hero } from "./components/home/Hero";
 import { ZoomReveal } from "./components/home/ZoomReveal";
 import { HighlightBands } from "./components/home/HighlightBands";
@@ -12,7 +11,6 @@ import { PartnersSection } from "./components/home/PartnersSection";
 export default function Home() {
   return (
     <main>
-      <Preloader />
       <Hero />
       <ZoomReveal />
       <HighlightBands />

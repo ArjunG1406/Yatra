@@ -8,6 +8,7 @@ import {
 } from "next/font/google";
 import "./globals.css";
 import { SmoothScroll } from "./components/core/SmoothScroll";
+import { Preloader } from "./components/core/Preloader";
 import { Nav } from "./components/core/Nav";
 import { Cursor } from "./components/core/Cursor";
 import { Footer } from "./components/core/Footer";
@@ -62,6 +63,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             className="pointer-events-none fixed inset-0 z-[70] film-grain opacity-35"
           />
 
+          <Preloader />
           <Cursor />
           <Nav />
 
