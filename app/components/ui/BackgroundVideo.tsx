@@ -70,11 +70,17 @@ export function BackgroundVideo({
         <video
           ref={videoRef}
           src={src}
+          autoPlay
           muted
           loop
           playsInline
           preload="metadata"
-          onCanPlay={() => setVideoReady(true)}
+          onCanPlay={(e) => {
+            setVideoReady(true);
+            if (visible) {
+              e.currentTarget.play().catch(() => {});
+            }
+          }}
           onTimeUpdate={handleTimeUpdate}
           className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-500 ${
             rotate ? "rotate-90 scale-[1.78]" : ""

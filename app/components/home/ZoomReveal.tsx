@@ -46,6 +46,7 @@ export function ZoomReveal() {
           </p>
           <div className="relative aspect-[16/9] w-full rounded-3xl overflow-hidden border border-white/15">
             <BackgroundVideo
+              src="/videos/yathra.mp4"
               poster="/yathra/yatra26part/event1.jpg"
               alt="Yathra live stage pitching at Travancore Hall"
             />
@@ -76,6 +77,7 @@ export function ZoomReveal() {
           className="relative w-full h-full overflow-hidden border border-white/15 shadow-2xl origin-center z-10"
         >
           <BackgroundVideo
+            src="/videos/yathra.mp4"
             poster="/yathra/yatra26part/event1.jpg"
             alt="Yathra live stage pitching at Travancore Hall, Technopark"
           />
