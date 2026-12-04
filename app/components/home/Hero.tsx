@@ -76,6 +76,7 @@ export function Hero() {
 
   return (
     <section
+      id="hero"
       ref={sectionRef}
       className="relative sm:min-h-screen w-full overflow-hidden bg-white text-zinc-950 pt-21 sm:pt-32 pb-10 sm:pb-24 flex flex-col justify-between border-b border-zinc-200"
     >

@@ -11,6 +11,7 @@ import { SmoothScroll } from "./components/core/SmoothScroll";
 import { Preloader } from "./components/core/Preloader";
 import { Nav } from "./components/core/Nav";
 import { Cursor } from "./components/core/Cursor";
+import { BackToTop } from "./components/core/BackToTop";
 import { Footer } from "./components/core/Footer";
 
 const outfit = Outfit({
@@ -66,6 +67,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <Preloader />
           <Cursor />
           <Nav />
+          <BackToTop />
 
           {/* Main page foreground lifts over sticky Footer on desktop (>= 1024x860) */}
           <div className="relative z-10 flex-1 bg-white">{children}</div>
