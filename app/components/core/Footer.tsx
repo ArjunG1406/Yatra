@@ -2,10 +2,9 @@
 
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
-import { ArrowUp, ArrowUpRight } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { socialLinks } from "@/constants/social";
 import { VenueMap } from "../ui/VenueMap";
-import { Magnetic } from "../ui/motion";
 
 export function Footer() {
   const [revealMode, setRevealMode] = useState(false);
@@ -19,17 +18,13 @@ export function Footer() {
     return () => window.removeEventListener("resize", checkViewport);
   }, []);
 
-  const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  };
-
   return (
     <footer
       className={`w-full bg-zinc-950 text-white border-t border-white/10 ${
         revealMode ? "lg:sticky lg:bottom-0 lg:z-0" : "relative z-10"
       }`}
     >
-      <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 pt-14 pb-10">
+      <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 pt-14 pb-20 sm:pb-24">
         {/* Top bar */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-10 border-b border-white/10">
           <div className="flex items-center gap-3">
@@ -41,18 +36,9 @@ export function Footer() {
               A Million Dollar Journey
             </span>
           </div>
-
-          <Magnetic>
-            <button
-              type="button"
-              onClick={scrollToTop}
-              aria-label="Back to top"
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-white/15 bg-white/5 hover:border-[#ff2d87] hover:bg-[#ff2d87] text-xs font-bold uppercase tracking-wider text-white transition-colors cursor-pointer"
-            >
-              <span>Back to Top</span>
-              <ArrowUp className="w-3.5 h-3.5" />
-            </button>
-          </Magnetic>
+          <span className="font-label text-[11px] uppercase tracking-[0.18em] text-zinc-500">
+            Technopark · Thiruvananthapuram
+          </span>
         </div>
 
         {/* Main grid */}
