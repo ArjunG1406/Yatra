@@ -1,21 +1,25 @@
-import Loader from "./components/loader";
-import Navbar from "./components/navbar";
-import Hero from "./components/hero";
-import About from "./components/about";
-import Sponsors from "./components/sponsors";
-import Howworks from "./components/Howworks";
-import Footer from "./components/footer";
+import { Hero } from "./components/home/Hero";
+import { ZoomReveal } from "./components/home/ZoomReveal";
+import { HighlightBands } from "./components/home/HighlightBands";
+import { AboutSection } from "./components/home/AboutSection";
+import { PastChapters } from "./components/home/PastChapters";
+import { SdgSection } from "./components/home/SdgSection";
+import { RoadmapSection } from "./components/home/RoadmapSection";
+import { EligibilitySection } from "./components/home/EligibilitySection";
+import { PartnersSection } from "./components/home/PartnersSection";
 
 export default function Home() {
   return (
-    <>
-      <Loader />
-      <Navbar />
+    <main>
       <Hero />
-      <About />
-      <Sponsors />
-      <Howworks />
-      <Footer />
-    </>
+      <ZoomReveal />
+      <HighlightBands />
+      <AboutSection />
+      <PastChapters />
+      <SdgSection />
+      <RoadmapSection />
+      <EligibilitySection />
+      <PartnersSection />
+    </main>
   );
 }
